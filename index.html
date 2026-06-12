@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>AI Phishing URL Detector</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 AI Phishing URL Detector</h1>
+
+<p>Detect whether a website is Safe, Suspicious, or Phishing</p>
+
+<form action="/predict" method="POST">
+
+<input type="text" name="url" placeholder="Enter Website URL (e.g. https://example.com)" required>
+
+<button type="submit">Analyze URL</button>
+
+</form>
+
+{% if prediction %}
+
+<div class="result">
+
+<h2>Result: {{ prediction }}</h2>
+<p><b>URL:</b> {{ url }}</p>
+
+{% if prediction == "SAFE" %}
+
+<a href="{{ url }}" target="_blank">
+<button class="safe-btn">Continue to Website</button>
+</a>
+
+{% elif prediction == "SUSPICIOUS" %}
+
+<p class="warning">⚠ This website looks suspicious!</p>
+
+<a href="{{ url }}" target="_blank">
+<button class="warning-btn">Proceed Carefully</button>
+</a>
+
+{% else %}
+
+<p class="danger">🚫 This website is likely phishing!</p>
+
+<a href="{{ url }}" target="_blank">
+<button class="danger-btn">Proceed (Not Recommended)</button>
+</a>
+
+{% endif %}
+
+</div>
+<h3>Confidence: {{ confidence }}%</h3>
+{% endif %}
+
+
+</div>
+
+</body>
+</html>
